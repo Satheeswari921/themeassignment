@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta-width=device-width, initial-scale=1.0">
+    <title>Attractive Theme Switcher</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            transition: 0.5s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 400px;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.5s ease;
+            box-shadow: 0px 5px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+
+        p {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #4e73df;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background: #2e59d9;
+            transform: scale(1.05);
+        }
+
+        #themeName {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body id="page">
+
+    <div class="container" id="box">
+        <h1>Theme Switcher</h1>
+        <p>Click the button to toggle between Light and Dark themes.</p>
+
+        <button onclick="changeTheme()">Change Theme</button>
+
+        <div id="themeName">Light Mode</div>
+    </div>
+
+    <script>
+        let isDark = false;
+
+        function changeTheme() {
+            let page = document.getElementById("page");
+            let box = document.getElementById("box");
+            let theme = document.getElementById("themeName");
+
+            if (isDark) {
+                // Light Theme
+                page.style.background = "#ffffff";
+                page.style.color = "#000000";
+                box.style.background = "#f7f7f7";
+                box.style.boxShadow = "0px 5px 25px rgba(0,0,0,0.1)";
+                theme.innerHTML = "Light Mode";
+
+                isDark = false;
+            } else {
+                // Dark Theme
+                page.style.background = "#1a1a1a";
+                page.style.color = "#ffffff";
+                box.style.background = "#2c2c2c";
+                box.style.boxShadow = "0px 5px 25px rgba(0,0,0,0.4)";
+                theme.innerHTML = "Dark Mode";
+
+                isDark = true;
+            }
+        }
+    </script>
+
+</body>
+</html>
